@@ -8,14 +8,37 @@ var tareas = new List<(string Nombre, int Prioridad, bool Completada)>
 };
 
 Console.WriteLine("===== GESTOR DE TAREAS =====");
+
 Console.WriteLine("\n===== LISTA DE TAREAS =====");
 
-int numero = 1;
-
-foreach (var t in tareas.OrderBy(t => t.Prioridad))
+for (int i = 0; i < tareas.Count; i++)
 {
-    string estado = t.Completada ? "Completada" : "Pendiente";
+    string estado = tareas[i].Completada ? "Completada" : "Pendiente";
 
-    Console.WriteLine($"{numero}. [{t.Prioridad}] {t.Nombre} - {estado}");
-    numero++;
+    Console.WriteLine($"{i + 1}. [{tareas[i].Prioridad}] {tareas[i].Nombre} - {estado}");
+}
+
+Console.Write("\nIngrese el número de la tarea que desea completar: ");
+int numero = int.Parse(Console.ReadLine()!);
+
+if (numero >= 1 && numero <= tareas.Count)
+{
+    var tarea = tareas[numero - 1];
+
+    tareas[numero - 1] = (tarea.Nombre, tarea.Prioridad, true);
+
+    Console.WriteLine("Tarea marcada como completada.");
+}
+else
+{
+    Console.WriteLine("Número de tarea no válido.");
+}
+
+Console.WriteLine("\n===== ESTADO ACTUALIZADO =====");
+
+for (int i = 0; i < tareas.Count; i++)
+{
+    string estado = tareas[i].Completada ? "Completada" : "Pendiente";
+
+    Console.WriteLine($"{i + 1}. [{tareas[i].Prioridad}] {tareas[i].Nombre} - {estado}");
 }
