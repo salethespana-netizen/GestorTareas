@@ -14,31 +14,26 @@ Console.WriteLine("\n===== LISTA DE TAREAS =====");
 for (int i = 0; i < tareas.Count; i++)
 {
     string estado = tareas[i].Completada ? "Completada" : "Pendiente";
-
     Console.WriteLine($"{i + 1}. [{tareas[i].Prioridad}] {tareas[i].Nombre} - {estado}");
 }
 
-Console.Write("\nIngrese el número de la tarea que desea completar: ");
+Console.Write("\nIngrese el número de la tarea que desea eliminar: ");
 int numero = int.Parse(Console.ReadLine()!);
 
 if (numero >= 1 && numero <= tareas.Count)
 {
-    var tarea = tareas[numero - 1];
-
-    tareas[numero - 1] = (tarea.Nombre, tarea.Prioridad, true);
-
-    Console.WriteLine("Tarea marcada como completada.");
+    tareas.RemoveAt(numero - 1);
+    Console.WriteLine("Tarea eliminada correctamente.");
 }
 else
 {
     Console.WriteLine("Número de tarea no válido.");
 }
 
-Console.WriteLine("\n===== ESTADO ACTUALIZADO =====");
+Console.WriteLine("\n===== LISTA ACTUALIZADA =====");
 
 for (int i = 0; i < tareas.Count; i++)
 {
     string estado = tareas[i].Completada ? "Completada" : "Pendiente";
-
     Console.WriteLine($"{i + 1}. [{tareas[i].Prioridad}] {tareas[i].Nombre} - {estado}");
 }
