@@ -1,11 +1,6 @@
-﻿
-var tareas = new List<(string Nombre, int Prioridad)>
+﻿var tareas = new List<(string Nombre, int Prioridad)>
 {
     ("Estudiar Git", 1),
-    ("Hacer el deber", 2)
+    ("Hacer el deber", 2),
+    ("Practicar GitHub", 3)
 };
-
-foreach (var t in tareas.OrderBy(t => t.Prioridad))
-{
-    Console.WriteLine($"[{t.Prioridad}] {t.Nombre}");
-}
